@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Online Shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body { font-family: Arial; text-align: center; background: #f4f4f4; }
+h1 { background: black; color: white; padding: 15px; }
+.product { 
+  border: 1px solid #ccc; 
+  background: white;
+  padding: 20px; 
+  margin: 20px; 
+  display: inline-block; 
+  width: 200px;
+}
+button { 
+  background: green; 
+  color: white; 
+  padding: 10px; 
+  border: none; 
+  cursor: pointer; 
+}
+#cart {
+  background: white;
+  padding: 20px;
+  margin: 20px;
+}
+</style>
+</head>
+<body>
+
+<h1>My Online Shop</h1>
+
+<div class="product">
+<h2>T-Shirt</h2>
+<p>Price: 1500 PKR</p>
+<button onclick="addToCart('T-Shirt',1500)">Add to Cart</button>
+</div>
+
+<div class="product">
+<h2>Shoes</h2>
+<p>Price: 3000 PKR</p>
+<button onclick="addToCart('Shoes',3000)">Add to Cart</button>
+</div>
+
+<div id="cart">
+<h2>?? Cart</h2>
+<p id="items"></p>
+<h3>Total: <span id="total">0</span> PKR</h3>
+<button onclick="sendOrder()">Order on WhatsApp</button>
+</div>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price) {
+  cart.push(name + " - " + price + " PKR");
+  total += price;
+  document.getElementById("items").innerHTML = cart.join("<br>");
+  document.getElementById("total").innerText = total;
+}
+
+function sendOrder() {
+  let message = "Order Details:%0A" + cart.join("%0A") + "%0ATotal: " + total + " PKR";
+  window.open("https://wa.me/+92 315 1336735?text=" + message);
+}
+</script>
+
+</body>
+</html>
